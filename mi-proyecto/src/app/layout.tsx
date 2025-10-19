@@ -1,6 +1,6 @@
-// app/layout.tsx
 import Link from "next/link";
 import "./globals.css";
+import QueryProvider from "./providers/QueryProvider";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -13,7 +13,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </nav>
         </header>
 
-        <main className="min-h-screen p-6">{children}</main>
+        <QueryProvider>
+          <main className="min-h-screen p-6">{children}</main>
+        </QueryProvider>
 
         <footer className="bg-black text-white text-center py-3 text-sm">
           © 2025 Pokédex — Proyecto educativo para práctica de App Router
