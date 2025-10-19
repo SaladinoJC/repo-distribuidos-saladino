@@ -84,9 +84,10 @@ async function getPokemonData(name: string) {
 export default async function PokemonPage({
   params,
 }: {
-  params: { name: string };
+  params: Promise<{ name: string }>;
 }) {
-  const data = await getPokemonData(params.name);
+  const { name } = await params;
+const data = await getPokemonData(name);
 
   if (!data) {
     return (
